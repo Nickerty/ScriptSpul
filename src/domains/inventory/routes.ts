@@ -5,8 +5,8 @@ import Order from "./pages/Order.vue";
 
 export const inventoryRoutes = [
     { path: '/', redirect: '/overview' },
-    { path: '/create', component: Create },
-    { path: '/edit/:id', component: Edit },
-    { path: '/overview', component: Overview },
-    { path: '/order', component: Order }
+    { path: '/create', component: Create, name: 'inventory-create' },
+    { path: '/edit/:id', component: Edit, name: 'inventory-edit' },
+    { path: '/overview', component: Overview, name: 'inventory-overview' },
+    { path: '/order', component: Order, name: 'inventory-order' }
 ];
