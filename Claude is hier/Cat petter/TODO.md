@@ -6,11 +6,11 @@ For tests that need a specific game state (e.g. "with 3 of Auto-petter 1 owned")
 
 ## Phase 1: Project setup
 
-1. [ ] **Remove Tailwind.** Uninstall `tailwindcss` and `@tailwindcss/vite`, remove the plugin from `vite.config.js`, and remove the Tailwind lines (`@import`, `@source`, `@theme`) from `resources/css/app.css`.
+1. [x] **Remove Tailwind.** Uninstall `tailwindcss` and `@tailwindcss/vite`, remove the plugin from `vite.config.js`, and remove the Tailwind lines (`@import`, `@source`, `@theme`) from `resources/css/app.css`.
    *Test:* `npm run build` succeeds, and searching the project (outside `node_modules`/`vendor`) for "tailwind" finds nothing.
-2. [ ] **Remove the leftover Laravel font.** Remove the Instrument Sans `fonts` config from `vite.config.js`.
+2. [x] **Remove the leftover Laravel font.** Remove the Instrument Sans `fonts` config from `vite.config.js`.
    *Test:* `npm run build` succeeds without the `fontaine` warning.
-3. [ ] **Convert the entry file to TypeScript.** Rename `resources/js/app.js` to `app.ts` and update `vite.config.js` and `app.blade.php` to match.
+3. [x] **Convert the entry file to TypeScript.** Rename `resources/js/app.js` to `app.ts` and update `vite.config.js` and `app.blade.php` to match.
    *Test:* `npm run build` succeeds and http://127.0.0.1:8000 still shows the "Cat petter" heading.
 4. [ ] **Add type checking to the build.** Install `typescript` and `vue-tsc`, add a `tsconfig.json` (with `.vue` file support), and change the build script to `vue-tsc --noEmit && vite build`.
    *Test:* adding `const x: number = 'cat'` to `App.vue` makes `npm run build` fail; removing it makes it pass again.
