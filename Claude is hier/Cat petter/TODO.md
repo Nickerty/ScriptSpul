@@ -12,38 +12,39 @@ For tests that need a specific game state (e.g. "with 3 of Auto-petter 1 owned")
    *Test:* `npm run build` succeeds without the `fontaine` warning.
 3. [x] **Convert the entry file to TypeScript.** Rename `resources/js/app.js` to `app.ts` and update `vite.config.js` and `app.blade.php` to match.
    *Test:* `npm run build` succeeds and http://127.0.0.1:8000 still shows the "Cat petter" heading.
-4. [ ] **Add type checking to the build.** Install `typescript` and `vue-tsc`, add a `tsconfig.json` (with `.vue` file support), and change the build script to `vue-tsc --noEmit && vite build`.
+4. [x] **Add type checking to the build.** Install `typescript` and `vue-tsc`, add a `tsconfig.json` (with `.vue` file support), and change the build script to `vue-tsc --noEmit && vite build`.
    *Test:* adding `const x: number = 'cat'` to `App.vue` makes `npm run build` fail; removing it makes it pass again.
 
 ## Phase 2: Styling foundation
 
-5. [ ] **Global styles and color variables.** In `resources/css/app.css`, define CSS variables for the bi-lighting palette (pink, purple, blue and brightened versions), the background, text colors, corner rounding and glow shadows. Give the page the dark navy-to-purple background and a readable system font.
+5. [x] **Global styles and color variables.** In `resources/css/app.css`, define CSS variables for the bi-lighting palette (pink, purple, blue and brightened versions), the background, text colors, corner rounding and glow shadows. Give the page the dark navy-to-purple background and a readable system font.
    *Test:* the page shows a dark navy-to-purple background with light text, and every color used later comes from a variable.
-6. [ ] **Two-column layout.** In `App.vue`, create a left column (main game section) and a right column with a placeholder heading. The right column scrolls on its own when its content is taller than the window; the left column stays in place.
+6. [x] **Two-column layout.** In `App.vue`, create a left column (main game section) and a right column with a placeholder heading. The right column scrolls on its own when its content is taller than the window; the left column stays in place.
    *Test:* in a 1280px-wide browser window, both columns are visible side by side without horizontal scrolling; filling the right column with temporary text makes only the right column scroll.
-7. [ ] **`GlowButton.vue`.** One reusable button used for every button in the game: its text comes from a slot, it has `disabled` and `active` props, and it emits `click`. Styled with rounded corners and a soft glow, it presses in slightly when clicked, looks greyed out when disabled, and is highlighted when active. Every later task that needs a button uses this component.
+7. [x] **`GlowButton.vue`.** One reusable button used for every button in the game: its text comes from a slot, it has `disabled` and `active` props, and it emits `click`. Styled with rounded corners and a soft glow, it presses in slightly when clicked, looks greyed out when disabled, and is highlighted when active. Every later task that needs a button uses this component.
    *Test:* placed temporarily in `App.vue` three times (normal, disabled, active), each looks distinct; the normal one presses in when clicked and emits `click`; the disabled one doesn't react.
 
 ## Phase 3: Game state (`useGameState`)
 
-8. [ ] **Types.** In `resources/js/types.ts`, define the union types `AutoPetterUpgrades` (`'auto-petter-1'` … `'auto-petter-7'`) and `OtherUpgrades` (`'stronger-pets' | 'tt-multiplier'`), and a `SaveData` type (pets total, auto-petters owned, other upgrade levels).
+8. [x] **Types.** In `resources/js/types.ts`, define the union types `AutoPetterUpgrades` (`'auto-petter-1'` … `'auto-petter-7'`) and `OtherUpgrades` (`'stronger-pets' | 'tt-multiplier'`), and a `SaveData` type (pets total, auto-petters owned, other upgrade levels).
    *Test:* `npm run build` succeeds.
-9. [ ] **Game data.** In `resources/js/gameData.ts`, define the auto-petter table (display name, base price, pets per second) and the other-upgrades table (base price, price rise), plus the TT constants (chance 1/1200, duration 30 s, button visible 3–6 s, base multiplier 100, +50 per level), all exactly as in `CLAUDE.md`.
+9. [x] **Game data.** In `resources/js/gameData.ts`, define the auto-petter table (display name, base price, pets per second) and the other-upgrades table (base price, price rise), plus the TT constants (chance 1/1200, duration 30 s, button visible 3–6 s, base multiplier 100, +50 per level), all exactly as in `CLAUDE.md`.
    *Test:* every number in `gameData.ts` matches the tables in `CLAUDE.md`.
-10. [ ] **Base state.** Create `resources/js/composables/useGameState.ts` with the base state: pets total (starts at 0), auto-petters owned (all 0), other upgrade levels (all 0). `App.vue` calls it and shows the pets total.
+10. [x] **Base state.** Create `resources/js/composables/useGameState.ts` with the base state: pets total (starts at 0), auto-petters owned (all 0), other upgrade levels (all 0). `App.vue` calls it and shows the pets total.
     *Test:* the page shows 0 pets.
-11. [ ] **Derived values.** Add pets per click (`2 ^ stronger-pets level`), TT multiplier (`100 + 50 × level`), pets per second (sum of owned × pets/sec), and price functions for auto-petters (`base × 1.15 ^ owned`) and other upgrades (`base × rise ^ level`), all rounded up.
+11. [x] **Derived values.** Add pets per click (`2 ^ stronger-pets level`), TT multiplier (`100 + 50 × level`), pets per second (sum of owned × pets/sec), and price functions for auto-petters (`base × 1.15 ^ owned`) and other upgrades (`base × rise ^ level`), all rounded up.
     *Test:* with a temporary starting state of 3 Auto-petter 1 owned, its next price is 23 and pets per second is 0.3; with Stronger pets at level 2, pets per click is 4 and its next price is 2,500.
-12. [ ] **Petting.** Add a `pet()` function that adds pets per click to the total (multiplied by the TT multiplier while TT is active). Add a temporary button in `App.vue` that calls it.
+12. [x] **Petting.** Add a `pet()` function that adds pets per click to the total (multiplied by the TT multiplier while TT is active). Add a temporary button in `App.vue` that calls it.
     *Test:* each click adds exactly 1 pet; with a temporary starting state of Stronger pets at level 1, each click adds 2.
-13. [ ] **Buying.** Add `buyAutoPetter(id)` and `buyOtherUpgrade(id)`: if the player can afford it, subtract the price and add one; otherwise do nothing.
+13. [x] **Buying.** Add `buyAutoPetter(id)` and `buyOtherUpgrade(id)`: if the player can afford it, subtract the price and add one; otherwise do nothing.
     *Test:* with a temporary starting state of 15 pets, buying Auto-petter 1 leaves 0 pets, 1 owned, and a next price of 18; with 14 pets, nothing changes.
-14. [ ] **Auto-petter income.** Start a `setInterval` in `useGameState` that adds pets per second, split into small ticks so the counter rises smoothly. Clear it in `onUnmounted`.
-    *Test:* with a temporary starting state of 10 Auto-petter 2 owned, the total rises by about 10 per second. Then, with the game open in the browser and `composer dev` running, add a blank line inside the `<script setup>` part of `App.vue` and save: the page updates by itself, and the total still rises by about 10 per second (not 20, which would mean the old timer was never cleared).
-15. [ ] **Saving.** Save the base state to `localStorage` (key `cat-petter-save`) with a deep `watch`. Never save Tummy Time.
+14. [x] **Auto-petter income.** Start a `setInterval` in `useGameState` that adds pets per second, split into small ticks so the counter rises smoothly. Clear it in `onUnmounted`.
+    *Test:* with a temporary starting state of 10 Auto-petter 2 owned, the total rises by about 10 per second. Then, with the game open in the browser and `composer dev` running, add a line like `console.log('hot reload test')` inside the `<script setup>` part of `App.vue` and save (a blank line isn't enough; Vite ignores it). Without refreshing, the page updates by itself (the total resets and the message appears in the console), and the total still rises by about 10 per second (not 20, which would mean the old timer was never cleared).
+15. [x] **Saving.** Save the base state to `localStorage` (key `cat-petter-save`) with a deep `watch`. Never save Tummy Time.
     *Test:* earn some pets, refresh the page: the pets total and everything owned are unchanged.
-16. [ ] **Loading with error handling.** On start, load the save. No save at all: start fresh. Save is not valid JSON, has the wrong shape, or `localStorage` throws: start fresh and set a `loadFailed` flag. Missing or unknown fields fall back to 0, so old saves keep working.
+16. [x] **Loading with error handling.** On start, load the save. No save at all: start fresh. Save is not valid JSON, has the wrong shape, or `localStorage` throws: start fresh and set a `loadFailed` flag. Missing or unknown fields fall back to 0, so old saves keep working.
     *Test:* set the save in DevTools to `garbage`, refresh: the game starts at 0 pets with no errors in the console and `loadFailed` is true. Remove one field from a valid save, refresh: the rest of the save still loads and `loadFailed` is false. Delete the save, refresh: fresh game, `loadFailed` is false.
+    *Note:* while auto-petters are owned, the game re-saves 10 times per second, so edits made in DevTools are overwritten right away. Start by clearing the save from the Console on the game page: `for (let i = 1; i < 10000; i++) clearInterval(i); localStorage.removeItem('cat-petter-save'); location.reload();`. Also always use the same address (http://127.0.0.1:8000): `localhost:8000` has its own, separate storage.
 
 ## Phase 4: Components
 
@@ -61,7 +62,7 @@ For tests that need a specific game state (e.g. "with 3 of Auto-petter 1 owned")
     *Test:* every switch is a visible, smooth fade with no blank or flashing frame in between, and clicks during a fade still add pets.
 23. [ ] **`TabBar.vue`.** A reusable tab bar built from `GlowButton`s: receives the tab names and the active tab as props, emits `select` when a tab is clicked. Put it at the top of the right column with the tabs "Upgrades" and "Shop", in that order, with Upgrades active on page load.
     *Test:* on page load, Upgrades is highlighted as active; clicking Shop highlights Shop and switches the content below; clicking Upgrades switches back.
-24. [ ] **`ShopItem.vue`.** One reusable shop row: props for name, effect, price, and whether it's affordable; emits `buy`. The price is formatted with task 17's functions, and the buy button is a `GlowButton`, disabled when not affordable. It does not show how many are owned.
+24. [ ] **`ShopItem.vue`.** One reusable shop row: props for name, effect, price, and whether it's affordable; emits `buy`. The price is formatted with task 17's functions, and the buy button is a `GlowButton`, disabled when not affordable. It does not show how many are owned. Give rows and buttons enough spacing that their glows don't overlap (stacked `GlowButton`s ran into each other during the task 13 test).
     *Test:* used for both an auto-petter and a petting power upgrade, it shows the correct name, effect and price (e.g. Auto-petter 7 shows `30M`, not `30000000`), and the button is greyed out and does nothing without enough pets.
 25. [ ] **`Shop.vue`.** The Shop tab: a "Petting power" section on top (Stronger pets and TT multiplier) and an "Auto-petters" section below, built from `ShopItem`. Passes `buy` events up to `App.vue`.
     *Test:* the two sections appear under the headings "Petting power" and "Auto-petters"; both petting power upgrades and all 7 auto-petters are listed with correct prices and no owned counts; buying one updates its price and the pets total.

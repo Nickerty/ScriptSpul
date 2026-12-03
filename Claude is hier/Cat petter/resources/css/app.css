@@ -1,1 +1,73 @@
-/* Global styles and color variables (TODO task 5) */
+/* Global styles and shared variables. Every component uses these variables instead of hard-coded colors. */
+
+:root {
+    /* Bi flag base colors */
+    --bi-pink: #D60270;
+    --bi-purple: #9B4F96;
+    --bi-blue: #0038A8;
+
+    /* Neon versions, brightened to glow on the dark background */
+    --neon-pink: #FF3FA4;
+    --neon-purple: #C77DFF;
+    --neon-blue: #4D8DFF;
+
+    /* Background */
+    --bg-navy: #0A0A2A;
+    --bg-purple: #2A0E45;
+    --bg-gradient: linear-gradient(135deg, var(--bg-navy), var(--bg-purple));
+
+    /* Surfaces (panels, cards) */
+    --surface: rgba(255, 255, 255, 0.05);
+    --surface-strong: rgba(255, 255, 255, 0.1);
+    --border: rgba(199, 125, 255, 0.3);
+
+    /* Text */
+    --text: #F3EAFB;
+    --text-muted: #B8A9D4;
+    --text-disabled: #6E6585;
+
+    /* Tummy Time screen tint */
+    --tt-tint: rgba(255, 63, 164, 0.12);
+
+    /* Rounding */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --radius-round: 999px;
+
+    /* Glows and shadows */
+    --glow-pink: 0 0 12px rgba(255, 63, 164, 0.5), 0 0 28px rgba(255, 63, 164, 0.25);
+    --glow-purple: 0 0 12px rgba(199, 125, 255, 0.5), 0 0 28px rgba(199, 125, 255, 0.25);
+    --glow-blue: 0 0 12px rgba(77, 141, 255, 0.5), 0 0 28px rgba(77, 141, 255, 0.25);
+    --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.35);
+    --text-glow-pink: 0 0 8px rgba(255, 63, 164, 0.7), 0 0 20px rgba(255, 63, 164, 0.4);
+    --text-glow-purple: 0 0 8px rgba(199, 125, 255, 0.6), 0 0 18px rgba(199, 125, 255, 0.3);
+
+    /* Font */
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+#app {
+    min-height: 100%;
+}
