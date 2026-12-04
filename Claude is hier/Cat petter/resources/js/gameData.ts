@@ -7,18 +7,18 @@ export type OtherUpgradeData = { name: string; basePrice: number; priceRise: num
 export const AUTO_PETTER_PRICE_RISE = 1.15;
 
 export const AUTO_PETTERS: Record<AutoPetterUpgrades, AutoPetterData> = {
-    'auto-petter-1': { name: 'Upgrade 1', basePrice: 15, petsPerSecond: 0.1 },
-    'auto-petter-2': { name: 'Upgrade 2', basePrice: 100, petsPerSecond: 1 },
-    'auto-petter-3': { name: 'Upgrade 3', basePrice: 1_000, petsPerSecond: 8 },
-    'auto-petter-4': { name: 'Upgrade 4', basePrice: 12_000, petsPerSecond: 50 },
-    'auto-petter-5': { name: 'Upgrade 5', basePrice: 150_000, petsPerSecond: 300 },
-    'auto-petter-6': { name: 'Upgrade 6', basePrice: 2_000_000, petsPerSecond: 1_500 },
-    'auto-petter-7': { name: 'Upgrade 7', basePrice: 30_000_000, petsPerSecond: 10_000 },
+    'auto-petter-1': { name: 'Cat-petting Child', basePrice: 15, petsPerSecond: 0.1 },
+    'auto-petter-2': { name: 'Cat-petting Adult', basePrice: 100, petsPerSecond: 1 },
+    'auto-petter-3': { name: 'Professional Cat Petter', basePrice: 1_000, petsPerSecond: 8 },
+    'auto-petter-4': { name: 'Cat-petting Machine', basePrice: 12_000, petsPerSecond: 50 },
+    'auto-petter-5': { name: 'Cat Pet Factory', basePrice: 150_000, petsPerSecond: 300 },
+    'auto-petter-6': { name: 'City of Catpetters', basePrice: 2_000_000, petsPerSecond: 1_500 },
+    'auto-petter-7': { name: 'Fully Automated Luxury Gay Space Catpetter', basePrice: 30_000_000, petsPerSecond: 10_000 },
 };
 
 export const OTHER_UPGRADES: Record<OtherUpgrades, OtherUpgradeData> = {
     'stronger-pets': { name: 'Stronger pets', basePrice: 100, priceRise: 5 },
-    'tt-multiplier': { name: 'TT multiplier', basePrice: 5_000, priceRise: 4 },
+    'tt-multiplier': { name: 'Tummy Time multiplier', basePrice: 5_000, priceRise: 4 },
 };
 
 // Tummy Time: all fixed, except the multiplier, which rises with the 'tt-multiplier' level

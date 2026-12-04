@@ -65,6 +65,15 @@ function readCounts<Id extends string>(saved: unknown, ids: Id[], target: Record
     return true;
 }
 
+/** True when every value in the state is valid, so it's safe to save. */
+function isValidState(state: SaveData): boolean {
+    return (
+        isPetsTotal(state.pets) &&
+        Object.values(state.autoPetters).every(isCount) &&
+        Object.values(state.otherUpgrades).every(isCount)
+    );
+}
+
 /** Turns parsed JSON into game state. Missing fields stay 0; returns null if any known field is invalid. */
 function parseSave(data: unknown): SaveData | null {
     if (!isPlainObject(data)) return null;
@@ -122,10 +131,17 @@ export function useGameState() {
     /** True when an existing save couldn't be loaded and the game started fresh. */
     const loadFailed = ref(loaded.failed);
 
+    /** The player closed the save-error message. */
+    function dismissLoadError(): void {
+        loadFailed.value = false;
+    }
+
     // Save the base state whenever it changes. Tummy Time lives outside `state`, so it's never saved.
     watch(
         state,
         () => {
+            // Never save a broken value (e.g. a NaN pets total): skip it, so the last good save stays.
+            if (!isValidState(state)) return;
             try {
                 localStorage.setItem(SAVE_KEY, JSON.stringify(state));
             } catch {
@@ -146,12 +162,20 @@ export function useGameState() {
         () => TT_BASE_MULTIPLIER + TT_MULTIPLIER_PER_LEVEL * state.otherUpgrades['tt-multiplier'],
     );
 
+    /** What each auto-petter group earns in total: amount owned × pets per second each. */
+    const petsPerSecondByTier = computed(
+        () =>
+            Object.fromEntries(
+                (Object.keys(AUTO_PETTERS) as AutoPetterUpgrades[]).map((id) => [
+                    id,
+                    state.autoPetters[id] * AUTO_PETTERS[id].petsPerSecond,
+                ]),
+            ) as Record<AutoPetterUpgrades, number>,
+    );
+
     /** Total passive income from all auto-petters. */
     const petsPerSecond = computed(() =>
-        (Object.keys(AUTO_PETTERS) as AutoPetterUpgrades[]).reduce(
-            (total, id) => total + state.autoPetters[id] * AUTO_PETTERS[id].petsPerSecond,
-            0,
-        ),
+        Object.values(petsPerSecondByTier.value).reduce((total, tierIncome) => total + tierIncome, 0),
     );
 
     /** Price of the next auto-petter of this tier, rounded up. */
@@ -164,6 +188,28 @@ export function useGameState() {
         const upgrade = OTHER_UPGRADES[id];
         return Math.ceil(upgrade.basePrice * upgrade.priceRise ** state.otherUpgrades[id]);
     }
+
+    /** Next price of every auto-petter, for the shop. */
+    const autoPetterPrices = computed(
+        () =>
+            Object.fromEntries(
+                (Object.keys(AUTO_PETTERS) as AutoPetterUpgrades[]).map((id) => [id, autoPetterPrice(id)]),
+            ) as Record<AutoPetterUpgrades, number>,
+    );
+
+    /** Next price of every petting power upgrade, for the shop. */
+    const otherUpgradePrices = computed(
+        () =>
+            Object.fromEntries(
+                (Object.keys(OTHER_UPGRADES) as OtherUpgrades[]).map((id) => [id, otherUpgradePrice(id)]),
+            ) as Record<OtherUpgrades, number>,
+    );
+
+    /** Pets per click after buying one more Stronger pets level. */
+    const nextPetsPerClick = computed(() => petsPerClick.value * 2);
+
+    /** Tummy Time multiplier after buying one more level. */
+    const nextTtMultiplier = computed(() => ttMultiplier.value + TT_MULTIPLIER_PER_LEVEL);
 
     /** One click on the cat. During Tummy Time, each click is multiplied by the TT multiplier. */
     function pet(): void {
@@ -205,13 +251,19 @@ export function useGameState() {
     return {
         state: readonly(state),
         loadFailed: readonly(loadFailed),
+        dismissLoadError,
         pet,
         buyAutoPetter,
         buyOtherUpgrade,
         petsPerClick,
         ttMultiplier,
         petsPerSecond,
+        petsPerSecondByTier,
         autoPetterPrice,
         otherUpgradePrice,
+        autoPetterPrices,
+        otherUpgradePrices,
+        nextPetsPerClick,
+        nextTtMultiplier,
     };
 }

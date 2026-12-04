@@ -10,7 +10,7 @@ The game's currency is called **pets**. Use that word everywhere, in the interfa
 ### Petting
 - Clicking the cat pets it and earns pets (1 pet per click to start)
 - Pets are tracked, saved, and spent on upgrades
-- The cat is shown as a picture that switches to another cat after a random 3 to 8 seconds, with a slow fade from one picture into the next (no instant swap)
+- The cat is shown as a picture that switches to another cat after a random 30 to 80 seconds, with a slow fade from one picture into the next (no instant swap)
 
 ### Upgrades
 - **Stronger pets:** more pets per click
@@ -33,24 +33,24 @@ The game's currency is called **pets**. Use that word everywhere, in the interfa
 ### Game numbers
 All prices are rounded up to whole pets.
 
-**Auto-petters** (names are placeholders): each purchase makes the next one of that tier 15% more expensive: `price = base price × 1.15 ^ number owned`
+**Auto-petters:** each purchase makes the next one of that tier 15% more expensive: `price = base price × 1.15 ^ number owned`
 
 | Name | Base price | Pets/sec |
 |---|---|---|
-| Upgrade 1 | 15 | 0.1 |
-| Upgrade 2 | 100 | 1 |
-| Upgrade 3 | 1,000 | 8 |
-| Upgrade 4 | 12,000 | 50 |
-| Upgrade 5 | 150,000 | 300 |
-| Upgrade 6 | 2,000,000 | 1,500 |
-| Upgrade 7 | 30,000,000 | 10,000 |
+| Cat-petting Child | 15 | 0.1 |
+| Cat-petting Adult | 100 | 1 |
+| Professional Cat Petter | 1,000 | 8 |
+| Cat-petting Machine | 12,000 | 50 |
+| Cat Pet Factory | 150,000 | 300 |
+| City of Catpetters | 2,000,000 | 1,500 |
+| Fully Automated Luxury Gay Space Catpetter | 30,000,000 | 10,000 |
 
 **Upgrades** (no maximum level): `price = base price × price rise ^ level`
 
 | Upgrade | Effect per level | Base price | Price rise per level |
 |---|---|---|---|
 | Stronger pets | pets per click ×2 (1 → 2 → 4 → 8…) | 100 | ×5 |
-| TT multiplier | +50× (100× → 150× → 200×…) | 5,000 | ×4 |
+| Tummy Time multiplier | +50× (100× → 150× → 200×…) | 5,000 | ×4 |
 
 **Tummy Time chance:** every second there's a 1-in-1200 chance the TT button appears, so about once every 20 minutes on average. This chance is fixed and can't be upgraded. No new TT button can appear while one is visible or TT is active.
 
@@ -58,8 +58,8 @@ All prices are rounded up to whole pets.
 - Below 1 million: the full number with commas (`999,999`)
 - From 1 million up: three significant digits plus a letter: `M` (million), `B` (billion), `T` (trillion), then `Qa`, `Qi`, `Sx`, `Sp`, `Oc`, `No`, `Dc` (e.g. `1.23M`, `45.6B`)
 - The pets total is shown as a whole number (rounded down), but the game keeps the fractions internally so nothing is lost
-- Total pets per second uses "per second" with one decimal when it's below 10 (`0.3 per second`)
-- In the shop, each auto-petter shows what one of it earns; when that's less than 1 per second, write it as "1 pet every X seconds" (Upgrade 1: "1 pet every 10 seconds")
+- Pets per second never shows a fraction of a pet. Below 1 per second, write it as "1 pet every X seconds", with X to at most one decimal (`1 pet every 3.3 seconds`); from 1 up, it's a whole number of pets rounded down (`1 pet per second` for 1.5, `63 pets per second`)
+- This applies both to the total pets per second and to each auto-petter in the shop, which shows what one of it earns (Upgrade 1: "1 pet every 10 seconds")
 
 ### Floating words
 - Purely decorative phrases that fade in and out at random spots in the left column (the main game section), but never over the pets counter
@@ -96,7 +96,7 @@ All prices are rounded up to whole pets.
 - Rounded corners, soft glows and shadows, buttons that press in slightly when clicked
 - **Layout:** left column has the pets counter, pets per second, and the big clickable cat picture. The right column is scrollable and has two tabs, in this order:
   1. **Upgrades** (open by default): an overview of what the player owns: how many of each auto-petter and the level of each other upgrade, with what they give. Only owned items are listed; with nothing owned it says so
-  2. **Shop**: where everything is bought, with a **Petting power** section on top (Stronger pets and TT multiplier) and an **Auto-petters** section below. Shows names, effects and prices, but not how many you own (that's in the Upgrades tab)
+  2. **Shop**: where everything is bought, with a **Petting power** section on top (Stronger pets and Tummy Time multiplier) and an **Auto-petters** section below. Shows names, effects and prices, but not how many you own (that's in the Upgrades tab)
 - **Tummy Time:** the TT button pops up at a random spot with a gently pulsing pink glow. While TT is active, the screen takes on a soft pink tint (warm and cozy, not loud) and a countdown shows the seconds left
 - Floating words fade in and out softly, with a gentle glow
 
