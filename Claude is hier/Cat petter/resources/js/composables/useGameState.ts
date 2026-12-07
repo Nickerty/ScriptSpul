@@ -165,7 +165,7 @@ export function useGameState() {
     /** Whole seconds of Tummy Time left (0 when it isn't running). */
     const ttSecondsLeft = ref(0);
 
-    /** Pets earned per click, outside Tummy Time. Doubles with each Stronger pets level. */
+    /** Pets earned per click, outside Tummy Time. Doubles with each Stronger Pets level. */
     const petsPerClick = computed(() => 2 ** state.otherUpgrades['stronger-pets']);
 
     /** How much Tummy Time multiplies each click. */
@@ -216,7 +216,7 @@ export function useGameState() {
             ) as Record<OtherUpgrades, number>,
     );
 
-    /** Pets per click after buying one more Stronger pets level. */
+    /** Pets per click after buying one more Stronger Pets level. */
     const nextPetsPerClick = computed(() => petsPerClick.value * 2);
 
     /** Tummy Time multiplier after buying one more level. */

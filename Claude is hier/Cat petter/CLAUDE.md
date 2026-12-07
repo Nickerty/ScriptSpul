@@ -13,7 +13,7 @@ The game's currency is called **pets**. Use that word everywhere, in the interfa
 - The cat is shown as a picture that switches to another cat after a random 30 to 80 seconds, with a slow fade from one picture into the next (no instant swap)
 
 ### Upgrades
-- **Stronger pets:** more pets per click
+- **Stronger Pets:** more pets per click
 - **Auto-petters:** earn pets passively over time. They come in tiers: each higher tier costs more and earns more per second, and you can own several of each
 - **Tummy Time multiplier:** raises the pets-per-click multiplier during Tummy Time
 
@@ -55,7 +55,7 @@ All prices are rounded up to whole pets.
 
 | Upgrade | Effect per level | Base price | Price rise per level |
 |---|---|---|---|
-| Stronger pets | pets per click ×2 (1 → 2 → 4 → 8…) | 100 | ×5 |
+| Stronger Pets | pets per click ×2 (1 → 2 → 4 → 8…) | 100 | ×5 |
 | Tummy Time multiplier | +50× (100× → 150× → 200×…) | 5,000 | ×4 |
 
 **Tummy Time chance:** every second there's a 1-in-1200 chance the TT button appears, so about once every 20 minutes on average. This chance is fixed and can't be upgraded. No new TT button can appear while one is visible or TT is active.
@@ -103,7 +103,7 @@ All prices are rounded up to whole pets.
 - Rounded corners, soft glows and shadows, buttons that press in slightly when clicked
 - **Layout:** left column has the pets counter, pets per second, and the big clickable cat picture. The right column is scrollable and has three tabs, in this order:
   1. **Upgrades** (open by default): an overview of what the player owns: how many of each auto-petter and the level of each other upgrade, with what they give. Only owned items are listed; with nothing owned it says so
-  2. **Shop**: where everything is bought, with a **Petting power** section on top (Stronger pets and Tummy Time multiplier) and an **Auto-petters** section below. Shows names, effects and prices, but not how many you own (that's in the Upgrades tab)
+  2. **Shop**: where everything is bought, with a **Petting power** section on top (Stronger Pets and Tummy Time multiplier) and an **Auto-petters** section below. Shows names, effects and prices, but not how many you own (that's in the Upgrades tab)
   3. **Options**: contains only the "Delete all progress" button (see Deleting progress)
 - **Tummy Time:** the TT button pops up at a random spot with a gently pulsing pink glow. While TT is active, the left column glows pink: the cat picture gets a pink frame with a slow pulsing glow, a pink haze spreads out from behind it, and the column's edges glow pink. The picture itself and the right column are never tinted. A countdown shows the seconds left
 - Floating words fade in and out softly, with a gentle glow

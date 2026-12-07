@@ -5,7 +5,7 @@ import type { AutoPetterUpgrades, OtherUpgrades } from '../types';
 import { formatPets, formatPetsPerSecond } from '../utils/formatNumber';
 import OwnedUpgrade from './OwnedUpgrade.vue';
 
-// The Upgrades tab: only what the player owns. Petting power on top (Stronger pets, then Tummy Time
+// The Upgrades tab: only what the player owns. Petting power on top (Stronger Pets, then Tummy Time
 // multiplier), auto-petters below, sorted by how many pets per second each group earns.
 const props = defineProps<{
     autoPetters: Readonly<Record<AutoPetterUpgrades, number>>;
@@ -17,7 +17,7 @@ const props = defineProps<{
 
 type OwnedRow = { id: string; name: string; amount: number; effect: string };
 
-/** Fixed order: Stronger pets first, then Tummy Time multiplier. Only upgrades with level 1 or higher. */
+/** Fixed order: Stronger Pets first, then Tummy Time multiplier. Only upgrades with level 1 or higher. */
 const pettingPowerRows = computed<OwnedRow[]>(() => {
     const rows: OwnedRow[] = [
         {

@@ -17,7 +17,7 @@ export const AUTO_PETTERS: Record<AutoPetterUpgrades, AutoPetterData> = {
 };
 
 export const OTHER_UPGRADES: Record<OtherUpgrades, OtherUpgradeData> = {
-    'stronger-pets': { name: 'Stronger pets', basePrice: 100, priceRise: 5 },
+    'stronger-pets': { name: 'Stronger Pets', basePrice: 100, priceRise: 5 },
     'tt-multiplier': { name: 'Tummy Time multiplier', basePrice: 5_000, priceRise: 4 },
 };
 
