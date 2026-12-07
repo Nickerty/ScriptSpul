@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import CatPicture from './components/CatPicture.vue';
-import GlowButton from './components/GlowButton.vue';
+import OptionsPanel from './components/OptionsPanel.vue';
 import PetsCounter from './components/PetsCounter.vue';
 import SaveErrorMessage from './components/SaveErrorMessage.vue';
 import Shop from './components/Shop.vue';
 import TabBar from './components/TabBar.vue';
+import TummyTimeBanner from './components/TummyTimeBanner.vue';
+import TummyTimeButton from './components/TummyTimeButton.vue';
 import UpgradesOverview from './components/UpgradesOverview.vue';
 import { useGameState } from './composables/useGameState';
 
@@ -20,14 +22,19 @@ const {
     ttMultiplier,
     buyAutoPetter,
     buyOtherUpgrade,
+    resetProgress,
+    isTummyTime,
+    isTtButtonVisible,
+    ttSecondsLeft,
+    startTummyTime,
     autoPetterPrices,
     otherUpgradePrices,
     nextPetsPerClick,
     nextTtMultiplier,
 } = useGameState();
 
-type SideTab = 'Upgrades' | 'Shop';
-const SIDE_TABS: readonly SideTab[] = ['Upgrades', 'Shop'];
+type SideTab = 'Upgrades' | 'Shop' | 'Options';
+const SIDE_TABS: readonly SideTab[] = ['Upgrades', 'Shop', 'Options'];
 
 /** Which tab the right column shows. UI state, not game state: not saved, opens on Upgrades every time. */
 const activeTab = ref<SideTab>('Upgrades');
@@ -36,10 +43,14 @@ const activeTab = ref<SideTab>('Upgrades');
 <template>
     <SaveErrorMessage v-if="loadFailed" @close="dismissLoadError" />
     <div class="layout">
-        <main class="game-column">
+        <main class="game-column" :class="{ 'tummy-time': isTummyTime }">
             <h1 class="title">Cat Petter</h1>
             <PetsCounter :pets="state.pets" :pets-per-second="petsPerSecond" />
-            <CatPicture @pet="pet" />
+            <TummyTimeButton v-if="isTtButtonVisible" @start="startTummyTime" />
+            <CatPicture :is-tummy-time="isTummyTime" @pet="pet" />
+            <Transition name="fade">
+                <TummyTimeBanner v-if="isTummyTime" :multiplier="ttMultiplier" :seconds-left="ttSecondsLeft" />
+            </Transition>
         </main>
         <aside class="side-column">
             <div class="tab-bar-area">
@@ -54,7 +65,7 @@ const activeTab = ref<SideTab>('Upgrades');
                 :tt-multiplier="ttMultiplier"
             />
             <Shop
-                v-else
+                v-else-if="activeTab === 'Shop'"
                 :pets="state.pets"
                 :auto-petter-prices="autoPetterPrices"
                 :other-upgrade-prices="otherUpgradePrices"
@@ -63,6 +74,7 @@ const activeTab = ref<SideTab>('Upgrades');
                 @buy-auto-petter="buyAutoPetter"
                 @buy-other-upgrade="buyOtherUpgrade"
             />
+            <OptionsPanel v-else @delete-progress="resetProgress" />
         </aside>
     </div>
 </template>
@@ -83,6 +95,26 @@ const activeTab = ref<SideTab>('Upgrades');
     gap: 12px;
     padding: 20px 32px 16px;
     overflow: hidden;
+    /* Own stacking layer, so the Tummy Time glow below can sit behind everything in this column */
+    isolation: isolate;
+}
+
+/* Tummy Time glow: a pink haze from behind the picture, and pink edges along the left column.
+   Always there but invisible, so it can fade in and out (gradients themselves can't be animated). */
+.game-column::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 65% 60% at 50% 60%, var(--tt-haze), transparent);
+    box-shadow: inset 0 0 120px var(--tt-edge-glow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+
+.game-column.tummy-time::before {
+    opacity: 1;
 }
 
 .side-column {
@@ -114,5 +146,16 @@ const activeTab = ref<SideTab>('Upgrades');
     padding: 24px 24px 0;
     background: var(--surface);
     backdrop-filter: blur(14px);
+}
+
+/* The Tummy Time banner fades in and out gently instead of popping */
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 1s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
 }
 </style>

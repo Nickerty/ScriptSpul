@@ -23,12 +23,18 @@ The game's currency is called **pets**. Use that word everywhere, in the interfa
 - If it isn't clicked, it disappears after a random 3 to 6 seconds
 - Lasts exactly 30 seconds; this duration can never be upgraded
 - While it's active, the picture is always Ziggy (the user's parents' cat) showing his tummy; the normal picture rotation pauses until TT ends
+- During TT, the picture slowly zooms in on Ziggy's belly; the picture frame keeps its size and shape
 - Each click during TT earns 100× the normal pets per click (more with the multiplier upgrade)
 - TT only boosts clicks, never auto-petters
 - TT is not saved: refreshing the page during TT ends it
 - When TT starts, any floating word already on screen disappears right away, and no new ones appear until TT ends
 - While TT is active, the screen shows `TUMMY TIME (clicks earn x{multiplier} pets)`, with the current TT multiplier filled in
 - The pets counter and the shop stay visible and usable during TT
+
+### Deleting progress
+- The Options tab has a "Delete all progress" button
+- Clicking it first asks "Are you sure?" with a Yes and a No button; only Yes deletes anything
+- Deleting sets the pets total and every auto-petter and upgrade back to 0 and overwrites the save, so the player starts fresh with the default prices
 
 ### Game numbers
 All prices are rounded up to whole pets.
@@ -63,6 +69,7 @@ All prices are rounded up to whole pets.
 
 ### Floating words
 - Purely decorative phrases that fade in and out at random spots in the left column (the main game section), but never over the pets counter
+- While visible, each phrase slowly drifts in a random direction, staying inside the left column and never moving over the pets counter
 - They appear regularly: a random pause of roughly 5 to 10 seconds between phrases
 - Each one is picked at random from this list:
   - "Pet that cat!"
@@ -94,10 +101,11 @@ All prices are rounded up to whole pets.
 - Desktop browser only; no mobile layout needed
 - **Look: bisexual lighting.** A dark navy-to-purple background with glowing neon pink, purple and blue, based on the bi flag colors (`#D60270`, `#9B4F96`, `#0038A8`, brightened to glow on the dark background)
 - Rounded corners, soft glows and shadows, buttons that press in slightly when clicked
-- **Layout:** left column has the pets counter, pets per second, and the big clickable cat picture. The right column is scrollable and has two tabs, in this order:
+- **Layout:** left column has the pets counter, pets per second, and the big clickable cat picture. The right column is scrollable and has three tabs, in this order:
   1. **Upgrades** (open by default): an overview of what the player owns: how many of each auto-petter and the level of each other upgrade, with what they give. Only owned items are listed; with nothing owned it says so
   2. **Shop**: where everything is bought, with a **Petting power** section on top (Stronger pets and Tummy Time multiplier) and an **Auto-petters** section below. Shows names, effects and prices, but not how many you own (that's in the Upgrades tab)
-- **Tummy Time:** the TT button pops up at a random spot with a gently pulsing pink glow. While TT is active, the screen takes on a soft pink tint (warm and cozy, not loud) and a countdown shows the seconds left
+  3. **Options**: contains only the "Delete all progress" button (see Deleting progress)
+- **Tummy Time:** the TT button pops up at a random spot with a gently pulsing pink glow. While TT is active, the left column glows pink: the cat picture gets a pink frame with a slow pulsing glow, a pink haze spreads out from behind it, and the column's edges glow pink. The picture itself and the right column are never tinted. A countdown shows the seconds left
 - Floating words fade in and out softly, with a gentle glow
 
 ## Images

@@ -26,8 +26,12 @@
     --text-muted: #B8A9D4;
     --text-disabled: #6E6585;
 
-    /* Tummy Time screen tint */
-    --tt-tint: rgba(255, 63, 164, 0.12);
+    /* Tummy Time: the pink haze behind the picture and the glow along the left column's edges */
+    --tt-haze: rgba(255, 63, 164, 0.5);
+    --tt-edge-glow: rgba(255, 63, 164, 0.45);
+
+    /* Dimmed screen behind a dialog box */
+    --backdrop: rgba(10, 10, 42, 0.7);
 
     /* Rounding */
     --radius-sm: 8px;
@@ -38,7 +42,8 @@
     /* Glows and shadows */
     --glow-pink: 0 0 12px rgba(255, 63, 164, 0.5), 0 0 28px rgba(255, 63, 164, 0.25);
     --glow-purple: 0 0 12px rgba(199, 125, 255, 0.5), 0 0 28px rgba(199, 125, 255, 0.25);
-    --glow-blue: 0 0 12px rgba(77, 141, 255, 0.5), 0 0 28px rgba(77, 141, 255, 0.25);
+    --glow-pink-strong: 0 0 22px rgba(255, 63, 164, 0.85), 0 0 56px rgba(255, 63, 164, 0.45);
+    --glow-blue:0 0 12px rgba(77, 141, 255, 0.5), 0 0 28px rgba(77, 141, 255, 0.25);
     --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.35);
     --text-glow-pink: 0 0 8px rgba(255, 63, 164, 0.7), 0 0 20px rgba(255, 63, 164, 0.4);
     --text-glow-purple: 0 0 8px rgba(199, 125, 255, 0.6), 0 0 18px rgba(199, 125, 255, 0.3);

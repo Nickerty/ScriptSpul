@@ -8,3 +8,6 @@ export const CAT_PICTURES: string[] = Array.from(
     { length: CAT_PICTURE_COUNT },
     (_, i) => `/images/cat-${i + 1}.jpg`,
 );
+
+/** Ziggy showing his tummy: the only picture shown during Tummy Time. */
+export const ZIGGY_TUMMY_PICTURE = '/images/ziggy-tummy.jpg';

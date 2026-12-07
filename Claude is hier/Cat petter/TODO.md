@@ -75,29 +75,37 @@ For tests that need a specific game state (e.g. "with 3 of Auto-petter 1 owned")
     *Test:* used for both an auto-petter and a petting power upgrade, it shows the correct name, amount or level, and effect.
 28. [x] **`UpgradesOverview.vue`.** The Upgrades tab, built from `OwnedUpgrade`: lists only what the player owns: each auto-petter with its amount and the pets per second it gives in total, and each petting power upgrade with its level and current effect. Split into a "Petting power" section on top and an "Auto-petters" section below, just like the Shop (a section with nothing owned is left out). With nothing owned, it shows a short message saying so.
     *Test:* on a fresh save, the message is shown. After buying 2 of the second auto-petter and 1 Stronger pets, it shows that auto-petter by its display name with ×2 (2 pets per second), and Stronger pets with Level 1 · Pets per click: 2, and nothing else.
+29. [x] **Options tab with "Delete all progress".** Add a third tab, "Options", to the `TabBar` after Upgrades and Shop. It contains a single `GlowButton`: "Delete all progress". Clicking it emits an event up to `App.vue`, which calls a new `resetProgress()` in `useGameState`: the pets total and every auto-petter and upgrade go back to 0, and the save is overwritten with this fresh state. Prices, pets per second and pets per click are derived, so they return to their defaults by themselves.
+    *Test:* the tabs read Upgrades, Shop, Options, in that order. With some pets, auto-petters and upgrades owned, clicking "Delete all progress" sets the total to 0 pets, the Upgrades tab shows the nothing-owned message, and the Shop shows the base prices again (e.g. 15 for the first auto-petter, 100 for Stronger pets). After a refresh it's still a fresh game, without the error message.
+30. [x] **"Are you sure?" confirmation.** A reusable `ConfirmDialog.vue`: a centered box over a dimmed screen with a message (prop) and two `GlowButton`s, "Yes" and "No", emitting `confirm` and `cancel`. Clicking "Delete all progress" now opens it with "Are you sure? This deletes all your pets and upgrades." and only resets on "Yes".
+    *Test:* clicking "Delete all progress" shows the box and changes nothing yet; "No" closes it and the progress is untouched; "Yes" closes it and resets everything as in task 29. Auto-petters keep earning while the box is open.
 
 ## Phase 5: Tummy Time
 
-29. [ ] **TT logic.** In `useGameState`: every second, roll the 1/1200 chance to show the TT button (never while it's visible or TT is active); hide it after a random 3–6 s if not clicked; `startTummyTime()` runs TT for exactly 30 s with a seconds-left countdown. Clear all timers in `onUnmounted`.
+31. [x] **TT logic.** In `useGameState`: every second, roll the 1/1200 chance to show the TT button (never while it's visible or TT is active); hide it after a random 3–6 s if not clicked; `startTummyTime()` runs TT for exactly 30 s with a seconds-left countdown. Clear all timers in `onUnmounted`.
     *Test:* temporarily set the chance to 1/1: the button appears within a second, disappears after 3–6 s if ignored, and once clicked TT lasts exactly 30 s. Set the chance back to 1/1200 afterwards.
-30. [ ] **`TummyTimeButton.vue`.** The TT button is the picture of Ziggy's head (`ziggy-head.png`), shown at a random spot with a gently pulsing pink glow; emits `start` when clicked.
+32. [x] **`TummyTimeButton.vue`.** The TT button is the picture of Ziggy's head (`ziggy-head.png`), shown at a random spot with a gently pulsing pink glow; emits `start` when clicked.
     *Test:* with the chance at 1/1, Ziggy's head appears at a different spot each time, glows and pulses, and clicking it starts TT.
-31. [ ] **`TummyTimeBanner.vue` and TT look.** While TT is active, show `TUMMY TIME (clicks earn x{multiplier} pets)` and the seconds left, and give the screen a soft pink tint.
-    *Test:* during TT, the banner shows the right multiplier (100 at level 0, 150 at level 1) and counts down from 30 to 0; the tint disappears when TT ends.
-32. [ ] **Ziggy and TT clicks.** `CatPicture` receives an `isTummyTime` prop: when TT starts, it fades to `ziggy-tummy.jpg` and pauses the rotation.
+33. [x] **`TummyTimeBanner.vue` and TT look.** While TT is active, show `TUMMY TIME (clicks earn x{multiplier} pets)` and the seconds left, and make the left column glow pink: a pulsing pink frame around the cat picture, a pink haze behind it and pink edges along the column (changed from a full-screen tint after testing). The picture and the right column are not tinted.
+    *Test:* during TT, the banner shows the right multiplier (100 at level 0, 150 at level 1) and counts down from 30 to 0; the glow fades away when TT ends.
+34. [x] **Ziggy and TT clicks.** `CatPicture` receives an `isTummyTime` prop: when TT starts, it fades to `ziggy-tummy.jpg` and pauses the rotation.
     *Test:* during TT, Ziggy's tummy stays on screen for the full 30 s and each click adds pets per click × the TT multiplier; auto-petter income is unchanged; after TT the rotation resumes.
-33. [ ] **TT is not saved.** *Test:* refresh during TT: the page loads without TT active and with no TT button.
+35. [x] **Zoom into Ziggy's belly.** During TT, `CatPicture` slowly zooms in on Ziggy's belly over the 30 s. Only the picture inside the frame zooms: the frame keeps its size and shape, and the zoomed picture never spills outside it. Ask the user where the belly is in `ziggy-tummy.jpg` to set the zoom's focal point. After TT, the next cat shows at normal size.
+    *Test:* during TT the picture zooms in smoothly and steadily toward the belly, without jumps; the frame stays exactly the same size; clicks still add pets during the zoom; after TT the rotation resumes unzoomed.
+36. [x] **TT is not saved.** *Test:* refresh during TT: the page loads without TT active and with no TT button.
 
 ## Phase 6: Floating words
 
-34. [ ] **`FloatingWords.vue`.** Every 5–10 seconds (random), shows a random phrase from the list in `CLAUDE.md` at a random spot in the left column, never over the pets counter, fading in and out with a soft glow. Timers cleared in `onUnmounted`.
+37. [ ] **`FloatingWords.vue`.** Every 5–10 seconds (random), shows a random phrase from the list in `CLAUDE.md` at a random spot in the left column, never over the pets counter, fading in and out with a soft glow. Timers cleared in `onUnmounted`.
     *Test:* over one minute, 6–12 phrases appear at different spots, none overlapping the counter or the right column.
-35. [ ] **Floating words during TT.** `FloatingWords` receives an `isTummyTime` prop: when TT starts, the current phrase disappears immediately, and no new ones appear until TT ends.
+38. [ ] **Floating words during TT.** `FloatingWords` receives an `isTummyTime` prop: when TT starts, the current phrase disappears immediately, and no new ones appear until TT ends.
     *Test:* start TT while a phrase is visible: it vanishes at once; no phrases appear during the 30 s; they return after TT ends.
+39. [ ] **Drifting words.** While a phrase is visible, it slowly drifts across the screen in a random direction (a new direction for each phrase). It stays inside the left column and never drifts over the pets counter.
+    *Test:* over one minute, every phrase moves smoothly and slowly, in different directions; none leaves the left column or passes over the counter.
 
 ## Phase 7: Final check
 
-36. [ ] **Remove leftovers.** Remove any temporary buttons, test values, temporary starting states and placeholder headings.
+40. [ ] **Remove leftovers.** Remove any temporary buttons, test values, temporary starting states and placeholder headings.
     *Test:* searching `resources/js` for "temporary" and "placeholder" finds nothing; the TT chance is 1/1200; a fresh game starts at 0 pets with nothing owned; and no component's `<style scoped>` contains a hard-coded color instead of a CSS variable.
-37. [ ] **Final playthrough.** Play from a fresh save: pet, buy each upgrade type and several auto-petters, check both tabs, trigger TT (temporarily at chance 1/1, then reset), refresh, and corrupt the save.
+41. [ ] **Final playthrough.** Play from a fresh save: pet, buy each upgrade type and several auto-petters, check all three tabs, delete all progress (both No and Yes), trigger TT (temporarily at chance 1/1, then reset), refresh, and corrupt the save.
     *Test:* every step behaves as described in `CLAUDE.md`, there are no console errors, and `npm run build` succeeds.

@@ -4,6 +4,10 @@ import {
     AUTO_PETTERS,
     OTHER_UPGRADES,
     TT_BASE_MULTIPLIER,
+    TT_BUTTON_MAX_SECONDS,
+    TT_BUTTON_MIN_SECONDS,
+    TT_CHANCE_PER_SECOND,
+    TT_DURATION_SECONDS,
     TT_MULTIPLIER_PER_LEVEL,
 } from '../gameData';
 import type { AutoPetterUpgrades, OtherUpgrades, SaveData } from '../types';
@@ -151,8 +155,16 @@ export function useGameState() {
         { deep: true },
     );
 
-    /** Whether Tummy Time is running. Kept outside `state` so it's never saved. Switched on and off in task 29. */
+    // Tummy Time lives outside `state`, so it's never saved: refreshing during TT ends it.
+
+    /** Whether Tummy Time is running. */
     const isTummyTime = ref(false);
+
+    /** Whether the button that starts Tummy Time is on screen. */
+    const isTtButtonVisible = ref(false);
+
+    /** Whole seconds of Tummy Time left (0 when it isn't running). */
+    const ttSecondsLeft = ref(0);
 
     /** Pets earned per click, outside Tummy Time. Doubles with each Stronger pets level. */
     const petsPerClick = computed(() => 2 ** state.otherUpgrades['stronger-pets']);
@@ -232,6 +244,53 @@ export function useGameState() {
         state.otherUpgrades[id]++;
     }
 
+    /** Delete all progress: back to a fresh game. The save watcher then overwrites the save with it. */
+    function resetProgress(): void {
+        Object.assign(state, createFreshState());
+    }
+
+    // Tummy Time timers: the chance roll, hiding an ignored button, and the countdown.
+    let ttChanceTimer: number | undefined;
+    let ttHideTimer: number | undefined;
+    let ttCountdownTimer: number | undefined;
+    let ttEndsAt = 0;
+
+    /** Show the Tummy Time button; if it isn't clicked, hide it again after a random 3 to 6 seconds. */
+    function showTtButton(): void {
+        isTtButtonVisible.value = true;
+        const seconds = TT_BUTTON_MIN_SECONDS + Math.random() * (TT_BUTTON_MAX_SECONDS - TT_BUTTON_MIN_SECONDS);
+        ttHideTimer = window.setTimeout(() => {
+            isTtButtonVisible.value = false;
+        }, seconds * 1000);
+    }
+
+    /** Every second: maybe show the button. Never while it's already visible or Tummy Time is running. */
+    function rollTtChance(): void {
+        if (isTtButtonVisible.value || isTummyTime.value) return;
+        if (Math.random() < TT_CHANCE_PER_SECOND) showTtButton();
+    }
+
+    /** The player clicked the Tummy Time button: TT runs for exactly 30 seconds. */
+    function startTummyTime(): void {
+        if (!isTtButtonVisible.value) return;
+        window.clearTimeout(ttHideTimer);
+        isTtButtonVisible.value = false;
+        isTummyTime.value = true;
+        // Counts down from a fixed end time, so TT stays exactly 30 s even when timers run late.
+        ttEndsAt = performance.now() + TT_DURATION_SECONDS * 1000;
+        ttSecondsLeft.value = TT_DURATION_SECONDS;
+        ttCountdownTimer = window.setInterval(() => {
+            const msLeft = ttEndsAt - performance.now();
+            if (msLeft <= 0) {
+                window.clearInterval(ttCountdownTimer);
+                isTummyTime.value = false;
+                ttSecondsLeft.value = 0;
+                return;
+            }
+            ttSecondsLeft.value = Math.ceil(msLeft / 1000);
+        }, 250);
+    }
+
     // Auto-petter income. Adds income for the real time passed since the last tick, so it stays
     // correct even when the browser slows timers down in a background tab. Never boosted by Tummy Time.
     let incomeTimer: number | undefined;
@@ -244,9 +303,15 @@ export function useGameState() {
             state.pets += petsPerSecond.value * ((now - lastTick) / 1000);
             lastTick = now;
         }, INCOME_TICK_MS);
+        ttChanceTimer = window.setInterval(rollTtChance, 1000);
     });
 
-    onUnmounted(() => window.clearInterval(incomeTimer));
+    onUnmounted(() => {
+        window.clearInterval(incomeTimer);
+        window.clearInterval(ttChanceTimer);
+        window.clearTimeout(ttHideTimer);
+        window.clearInterval(ttCountdownTimer);
+    });
 
     return {
         state: readonly(state),
@@ -255,6 +320,11 @@ export function useGameState() {
         pet,
         buyAutoPetter,
         buyOtherUpgrade,
+        resetProgress,
+        isTummyTime: readonly(isTummyTime),
+        isTtButtonVisible: readonly(isTtButtonVisible),
+        ttSecondsLeft: readonly(ttSecondsLeft),
+        startTummyTime,
         petsPerClick,
         ttMultiplier,
         petsPerSecond,
