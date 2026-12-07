@@ -20,7 +20,7 @@ The game's currency is called **pets**. Use that word everywhere, in the interfa
 ### Tummy Time (TT)
 - Has a random chance to appear while playing; the player has to click it to start it
 - The TT button is a picture of Ziggy's head (a different picture from the tummy one)
-- If it isn't clicked, it disappears after a random 3 to 6 seconds
+- If it isn't clicked, it disappears after 16 seconds
 - Lasts exactly 30 seconds; this duration can never be upgraded
 - While it's active, the picture is always Ziggy (the user's parents' cat) showing his tummy; the normal picture rotation pauses until TT ends
 - During TT, the picture slowly zooms in on Ziggy's belly; the picture frame keeps its size and shape

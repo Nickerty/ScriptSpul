@@ -96,16 +96,21 @@ For tests that need a specific game state (e.g. "with 3 of Auto-petter 1 owned")
 
 ## Phase 6: Floating words
 
-37. [ ] **`FloatingWords.vue`.** Every 5–10 seconds (random), shows a random phrase from the list in `CLAUDE.md` at a random spot in the left column, never over the pets counter, fading in and out with a soft glow. Timers cleared in `onUnmounted`.
+37. [x] **`FloatingWords.vue`.** Every 5–10 seconds (random), shows a random phrase from the list in `CLAUDE.md` at a random spot in the left column, never over the pets counter, fading in and out with a soft glow. Timers cleared in `onUnmounted`.
     *Test:* over one minute, 6–12 phrases appear at different spots, none overlapping the counter or the right column.
-38. [ ] **Floating words during TT.** `FloatingWords` receives an `isTummyTime` prop: when TT starts, the current phrase disappears immediately, and no new ones appear until TT ends.
+38. [x] **Floating words during TT.** `FloatingWords` receives an `isTummyTime` prop: when TT starts, the current phrase disappears immediately, and no new ones appear until TT ends.
     *Test:* start TT while a phrase is visible: it vanishes at once; no phrases appear during the 30 s; they return after TT ends.
-39. [ ] **Drifting words.** While a phrase is visible, it slowly drifts across the screen in a random direction (a new direction for each phrase). It stays inside the left column and never drifts over the pets counter.
+39. [x] **Drifting words.** While a phrase is visible, it slowly drifts across the screen in a random direction (a new direction for each phrase). It stays inside the left column and never drifts over the pets counter.
     *Test:* over one minute, every phrase moves smoothly and slowly, in different directions; none leaves the left column or passes over the counter.
 
 ## Phase 7: Final check
 
-40. [ ] **Remove leftovers.** Remove any temporary buttons, test values, temporary starting states and placeholder headings.
+40. [x] **Remove leftovers.** Remove any temporary buttons, test values, temporary starting states and placeholder headings.
     *Test:* searching `resources/js` for "temporary" and "placeholder" finds nothing; the TT chance is 1/1200; a fresh game starts at 0 pets with nothing owned; and no component's `<style scoped>` contains a hard-coded color instead of a CSS variable.
-41. [ ] **Final playthrough.** Play from a fresh save: pet, buy each upgrade type and several auto-petters, check all three tabs, delete all progress (both No and Yes), trigger TT (temporarily at chance 1/1, then reset), refresh, and corrupt the save.
+41. [x] **Final playthrough.** Play from a fresh save: pet, buy each upgrade type and several auto-petters, check all three tabs, delete all progress (both No and Yes), trigger TT (temporarily at chance 1/1, then reset), refresh, and corrupt the save.
     *Test:* every step behaves as described in `CLAUDE.md`, there are no console errors, and `npm run build` succeeds.
+
+## Phase 8: Changes after the playthrough
+
+42. [x] **TT button stays 16 seconds.** (Found in task 41: 3–6 s is too short to catch a button that only appears about once every 20 minutes.) Replace the random 3–6 s with a fixed 16 s: one constant `TT_BUTTON_SECONDS` in `gameData.ts` instead of the min/max pair, used by `useGameState`.
+    *Test:* temporarily set the chance to 1/1: an ignored button stays on screen for 16 s every time, then disappears; clicking it within those 16 s still starts TT. Set the chance back to 1/1200 afterwards.

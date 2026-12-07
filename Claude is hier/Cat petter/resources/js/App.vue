@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import CatPicture from './components/CatPicture.vue';
+import FloatingWords from './components/FloatingWords.vue';
 import OptionsPanel from './components/OptionsPanel.vue';
 import PetsCounter from './components/PetsCounter.vue';
 import SaveErrorMessage from './components/SaveErrorMessage.vue';
@@ -47,7 +48,11 @@ const activeTab = ref<SideTab>('Upgrades');
             <h1 class="title">Cat Petter</h1>
             <PetsCounter :pets="state.pets" :pets-per-second="petsPerSecond" />
             <TummyTimeButton v-if="isTtButtonVisible" @start="startTummyTime" />
-            <CatPicture :is-tummy-time="isTummyTime" @pet="pet" />
+            <!-- Everything below the pets counter: the floating words can only appear in here -->
+            <div class="play-area">
+                <CatPicture :is-tummy-time="isTummyTime" @pet="pet" />
+                <FloatingWords :is-tummy-time="isTummyTime" />
+            </div>
             <Transition name="fade">
                 <TummyTimeBanner v-if="isTummyTime" :multiplier="ttMultiplier" :seconds-left="ttSecondsLeft" />
             </Transition>
@@ -115,6 +120,15 @@ const activeTab = ref<SideTab>('Upgrades');
 
 .game-column.tummy-time::before {
     opacity: 1;
+}
+
+/* Takes all the space below the pets counter; the cat picture fills it, the floating words lie on top */
+.play-area {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
 }
 
 .side-column {

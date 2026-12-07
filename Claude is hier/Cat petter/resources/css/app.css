@@ -1,12 +1,7 @@
 /* Global styles and shared variables. Every component uses these variables instead of hard-coded colors. */
 
 :root {
-    /* Bi flag base colors */
-    --bi-pink: #D60270;
-    --bi-purple: #9B4F96;
-    --bi-blue: #0038A8;
-
-    /* Neon versions, brightened to glow on the dark background */
+    /* Neon versions of the bi flag colours (#D60270, #9B4F96, #0038A8), brightened to glow on the dark background */
     --neon-pink: #FF3FA4;
     --neon-purple: #C77DFF;
     --neon-blue: #4D8DFF;
@@ -34,7 +29,6 @@
     --backdrop: rgba(10, 10, 42, 0.7);
 
     /* Rounding */
-    --radius-sm: 8px;
     --radius-md: 14px;
     --radius-lg: 24px;
     --radius-round: 999px;
@@ -43,10 +37,11 @@
     --glow-pink: 0 0 12px rgba(255, 63, 164, 0.5), 0 0 28px rgba(255, 63, 164, 0.25);
     --glow-purple: 0 0 12px rgba(199, 125, 255, 0.5), 0 0 28px rgba(199, 125, 255, 0.25);
     --glow-pink-strong: 0 0 22px rgba(255, 63, 164, 0.85), 0 0 56px rgba(255, 63, 164, 0.45);
-    --glow-blue:0 0 12px rgba(77, 141, 255, 0.5), 0 0 28px rgba(77, 141, 255, 0.25);
     --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.35);
     --text-glow-pink: 0 0 8px rgba(255, 63, 164, 0.7), 0 0 20px rgba(255, 63, 164, 0.4);
     --text-glow-purple: 0 0 8px rgba(199, 125, 255, 0.6), 0 0 18px rgba(199, 125, 255, 0.3);
+    /* A tight dark edge around letters, so text stays readable on top of a busy picture */
+    --text-outline-dark: 0 0 2px rgba(10, 10, 42, 0.95), 0 0 4px rgba(10, 10, 42, 0.9), 0 1px 3px rgba(10, 10, 42, 0.9);
 
     /* Font */
     --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

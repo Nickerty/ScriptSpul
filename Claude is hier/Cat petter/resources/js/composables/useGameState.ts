@@ -4,8 +4,7 @@ import {
     AUTO_PETTERS,
     OTHER_UPGRADES,
     TT_BASE_MULTIPLIER,
-    TT_BUTTON_MAX_SECONDS,
-    TT_BUTTON_MIN_SECONDS,
+    TT_BUTTON_SECONDS,
     TT_CHANCE_PER_SECOND,
     TT_DURATION_SECONDS,
     TT_MULTIPLIER_PER_LEVEL,
@@ -255,13 +254,12 @@ export function useGameState() {
     let ttCountdownTimer: number | undefined;
     let ttEndsAt = 0;
 
-    /** Show the Tummy Time button; if it isn't clicked, hide it again after a random 3 to 6 seconds. */
+    /** Show the Tummy Time button; if it isn't clicked, hide it again after 16 seconds. */
     function showTtButton(): void {
         isTtButtonVisible.value = true;
-        const seconds = TT_BUTTON_MIN_SECONDS + Math.random() * (TT_BUTTON_MAX_SECONDS - TT_BUTTON_MIN_SECONDS);
         ttHideTimer = window.setTimeout(() => {
             isTtButtonVisible.value = false;
-        }, seconds * 1000);
+        }, TT_BUTTON_SECONDS * 1000);
     }
 
     /** Every second: maybe show the button. Never while it's already visible or Tummy Time is running. */

@@ -24,7 +24,6 @@ export const OTHER_UPGRADES: Record<OtherUpgrades, OtherUpgradeData> = {
 // Tummy Time: all fixed, except the multiplier, which rises with the 'tt-multiplier' level
 export const TT_CHANCE_PER_SECOND = 1 / 1200;
 export const TT_DURATION_SECONDS = 30;
-export const TT_BUTTON_MIN_SECONDS = 3;
-export const TT_BUTTON_MAX_SECONDS = 6;
+export const TT_BUTTON_SECONDS = 16;
 export const TT_BASE_MULTIPLIER = 100;
 export const TT_MULTIPLIER_PER_LEVEL = 50;
