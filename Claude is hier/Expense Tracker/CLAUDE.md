@@ -50,7 +50,7 @@ Components (`src/components/`): `App.vue` (layout, wires composables to componen
 - Deleting the expense that is currently being edited resets the form.
 
 ## UX rules
-- The submit button is disabled while the form has errors; in edit mode it is also disabled until something changed.
+- The submit button stays clickable until the first submit attempt. Submitting with errors shows all errors and adds nothing; from then on the button is disabled while the form has errors. The form reset after a successful add also resets this. In edit mode the button is also disabled until something changed.
 - Edit loads the expense into the form; buttons become "Save changes" and "Cancel".
 - Delete asks for confirmation (Yes/No) before removing.
 - After a successful add, the form resets and focus returns to the description field.
