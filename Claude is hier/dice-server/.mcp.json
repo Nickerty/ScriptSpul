@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "dice-server": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["build/src/index.js"]
+    }
+  }
+}
